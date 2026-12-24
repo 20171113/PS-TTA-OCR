@@ -7,15 +7,15 @@ This repository contains the official implementation of the paper submitted to *
 ## Repository structure
 
 ```
-├── src/
-│   ├── module/
-│   │   ├── dataloader.py           # Dataset loading and preprocessing
-│   │   ├── model.py                # Prototypical network with a ResNet-18 backbone
-│   │   ├── pgat.py                 # Prototype-guided adversarial tuning (PGAT)
-│   │   └── durat.py                # Reliability-aware test-time adaptation (DuRAT)
-│   ├── train.py                    # Pre-deployment tuning using PGAT
-│   └── evaluate.py                 # Test-time adaptation and evaluation using DuRAT
-└── README.md
+src/
+├── module/
+│   ├── dataloader.py    # Digit crops, support-set normalization and augmentations
+│   ├── model.py         # ResNet-18, prototype classifier and domain discriminator
+│   ├── pgat.py          # Shared covariance, pseudo-source synthesis and tuning
+│   ├── durat.py         # Reliability filtering and online adaptation
+│   └── utils.py         # Random seeds and shared command-line arguments
+├── train.py             # Tune a source checkpoint with PGAT
+└── evaluate.py          # Adapt and evaluate with DuRAT
 ```
 
 ## Experimental workflow
@@ -34,3 +34,7 @@ The KAMP and SevenSeg datasets are publicly available at the following links:
 - [SevenSeg](https://universe.roboflow.com/labmonitor/7-segment-digit-number-display)
 
 The Oven dataset are collected in-house and is available upon reasonable request.
+
+## Acknowledgments
+
+The adaptation loop draws on Tent and EATA. The implementation also uses the current-batch normalization logic from the MEMO adaptation code and a pixel-shuffling consistency test related to DeYO. The motion blur implementation credits [Motion Blur Spatial Frequency Domain](https://github.com/mohammadnabia/Motion-Blur-Spatial-Frequency-Domain).
